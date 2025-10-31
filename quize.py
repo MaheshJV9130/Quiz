@@ -92,19 +92,22 @@ def get_q():
         console.print(f'[bold blue]Q : {html.unescape(q)}[/bold blue]')
         for key, value in options_dic.items():
              console.print(f'[bold magenta]{key} : {value}[/bold magenta]')
-        user_ans = input("Enter correct option [A/B/C/D] : ") 
-        
-        if(options_dic[user_ans.upper()] == correct_ans):
-                console.print("[bold green]Correct Answer[/bold green]")
-                score += 1
-                get_q()
-        elif(options_dic[user_ans.upper()] != correct_ans):
-                console.print("[bold red]Incorrect Answer[/bold red]")
-                console.print(f"[bold green]Answer : {correct_ans}[/bold green]")
-                get_q()
+        user_ans = input("Enter correct option [A/B/C/D] , [E]xit : ") 
+        if(user_ans.upper() == "E"):
+            print("Quiz Ended")
+            print(f"Your Score : {score}")
         else:
-            console.print('[underline red]Invalid Option[/underline red]') 
-            get_q()       
+            if(options_dic.get(user_ans.upper()) == correct_ans):
+                    console.print("[bold green]Correct Answer[/bold green]")
+                    score += 1
+                    get_q()
+            elif(options_dic.get(user_ans.upper()) != correct_ans):
+                    console.print("[bold red]Incorrect Answer[/bold red]")
+                    console.print(f"[bold green]Answer : {correct_ans}[/bold green]")
+                    get_q()
+            else:
+                console.print('[underline red]Invalid Option[/underline red]') 
+                get_q()       
     else:
         print(f"Error: {response.status_code} - {response.text}")
         
